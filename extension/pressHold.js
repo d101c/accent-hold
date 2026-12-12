@@ -28,8 +28,8 @@ export class PressHold {
     constructor(settings, getTable) {
         this._settings = settings;
         this._machine = new HoldMachine(getTable,
-            () => this._settings.get_boolean('pick-on-release'),
-            () => this._settings.get_boolean('same-key-next'));
+            () => this._pickMode === 'release',
+            () => this._pickMode === 'same-key');
         this._popup = null;
         this._chips = [];
         this._holdId = 0;
@@ -45,6 +45,7 @@ export class PressHold {
             'changed::press-and-hold', () => this._readSettings(),
             'changed::paused', () => this._readSettings(),
             'changed::layouts', () => this._readSettings(),
+            'changed::pick-mode', () => this._readSettings(),
             this);
         this._readSettings();
 
@@ -74,6 +75,7 @@ export class PressHold {
 
     _readSettings() {
         this._layouts = this._settings.get_strv('layouts');
+        this._pickMode = this._settings.get_string('pick-mode');
         if (this._settings.get_boolean('press-and-hold') &&
             !this._settings.get_boolean('paused'))
             this._install();

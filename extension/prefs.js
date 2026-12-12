@@ -6,6 +6,7 @@ import GLib from 'gi://GLib';
 
 import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 import {DEFAULT_ACCENTS, formatTable, parseTable} from './defaultAccents.js';
+import {buildPickGroup} from './demo.js';
 import {BUILTIN_PRESETS, builtinTable, serializePreset, parsePresetFile,
     parseUserPresets, sameTable, mergeTables} from './presets.js';
 
@@ -57,6 +58,7 @@ export default class AccentHoldPreferences extends ExtensionPreferences {
         window.add(page);
 
         this._buildHoldGroup(page, settings);
+        page.add(buildPickGroup(settings, _));
         this._buildShortcutGroup(page, settings);
         this._buildBehaviorGroup(page, settings);
         this._buildAccentsGroup(page, settings, window);
@@ -85,7 +87,7 @@ export default class AccentHoldPreferences extends ExtensionPreferences {
     _buildHoldGroup(page, settings) {
         const group = new Adw.PreferencesGroup({
             title: _('Press and hold'),
-            description: _('Hold a letter to choose its accent: press its number, or move with the arrows and press Enter, or click. Space keeps the plain letter.'),
+            description: _('Hold a letter to show its variants; a quick tap types the letter as usual. Space keeps the plain letter.'),
         });
         page.add(group);
 
@@ -117,22 +119,6 @@ export default class AccentHoldPreferences extends ExtensionPreferences {
         });
         group.add(durationRow);
         settings.bind('hold-ms', durationRow, 'value',
-            Gio.SettingsBindFlags.DEFAULT);
-
-        const releaseRow = new Adw.SwitchRow({
-            title: _('Pick on release'),
-            subtitle: _('Releasing the letter picks the highlighted variant.'),
-        });
-        group.add(releaseRow);
-        settings.bind('pick-on-release', releaseRow, 'active',
-            Gio.SettingsBindFlags.DEFAULT);
-
-        const sameKeyRow = new Adw.SwitchRow({
-            title: _('Same letter moves to the next variant'),
-            subtitle: _('Once the variants are shown, press the letter again to move the highlight, then Enter to pick.'),
-        });
-        group.add(sameKeyRow);
-        settings.bind('same-key-next', sameKeyRow, 'active',
             Gio.SettingsBindFlags.DEFAULT);
     }
 

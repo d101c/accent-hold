@@ -23,24 +23,25 @@
 Tout le reste garde la lettre simple : `Échap`, `Espace`, ou simplement
 continuer à taper. `E` (avec Maj) propose `É È Ê Ë …`.
 
-**Façons de choisir une variante.** Par défaut, c'est celle de macOS : les
-variantes restent ouvertes quand on relâche la lettre, et `Entrée`, un chiffre
-ou un clic choisit. Les autres façons sont des options des préférences,
-désactivées par défaut : rien ne change tant qu'on ne les active pas.
+**Façons de choisir une variante.** Une seule à la fois, à choisir dans les
+préférences, où chacune a une courte animation des touches pressées et de ce
+qui est écrit :
 
-- **Choisir au relâchement** (*Appui long*) : les variantes s'ouvrent sans
-  rien de surligné ; `←`/`→` (ou `Tab`) en surlignent une pendant qu'on
-  garde la lettre enfoncée, et relâcher la lettre la choisit. Relâcher sans
-  avoir bougé garde la lettre simple. Un chiffre choisit toujours pendant
-  que la lettre est tenue. Les variantes se ferment au relâchement : la
-  souris ne sert pas dans ce mode.
-- **La même lettre passe à la variante suivante** (*Appui long*) : une fois
-  les variantes affichées et la lettre relâchée, rappuyer sur la même lettre
-  déplace le surlignage d'une variante vers la droite (et revient à la
-  première après la dernière) au lieu de taper la lettre ; `Entrée` choisit.
-  Tenir `e`, relâcher, taper `e` deux fois, `Entrée` : la troisième variante.
-  Si *Choisir au relâchement* est aussi activé, relâcher sans avoir bougé
-  laisse les variantes affichées, pour les parcourir avec la lettre.
+- **Les variantes restent ouvertes** (par défaut, comme sur macOS) : les
+  variantes restent affichées quand on relâche la lettre, et un chiffre,
+  `Entrée` (après `←`/`→`) ou un clic choisit.
+- **Choisir au relâchement** : les variantes s'ouvrent sans rien de
+  surligné ; `←`/`→` (ou `Tab`) en surlignent une pendant qu'on garde la
+  lettre enfoncée, et relâcher la lettre la choisit. Relâcher sans avoir
+  bougé garde la lettre simple. Un chiffre choisit toujours pendant que la
+  lettre est tenue.
+- **La même lettre pour la variante suivante** : une fois les variantes
+  affichées et la lettre relâchée, rappuyer sur la même lettre déplace le
+  surlignage d'une variante vers la droite (et revient à la première après
+  la dernière) au lieu de taper la lettre ; `Entrée` choisit. Tenir `e`,
+  relâcher, taper `e`, `Entrée` : `è`.
+
+![Les trois façons de choisir, telles que les préférences les montrent](docs/pick-modes.gif)
 
 **Raccourci**, quand on préfère ne pas maintenir :
 

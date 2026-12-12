@@ -19,6 +19,7 @@ export default class AccentHoldExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
         this._migrateShortcutKey();
+        this._migratePickMode();
         this._table = this._loadTable();
         this._bound = false;
 
@@ -142,6 +143,23 @@ export default class AccentHoldExtension extends Extension {
         if (this._settings.get_user_value(SHORTCUT_KEY) === null)
             this._settings.set_value(SHORTCUT_KEY, old);
         this._settings.reset(OLD_SHORTCUT_KEY);
+    }
+
+    // Up to 2.9 the ways of picking were two switches. Carry them over to
+    // pick-mode once, then reset them so this never runs again.
+    _migratePickMode() {
+        const release = this._settings.get_user_value('pick-on-release');
+        const sameKey = this._settings.get_user_value('same-key-next');
+        if (release === null && sameKey === null)
+            return;
+        if (this._settings.get_user_value('pick-mode') === null) {
+            if (release?.get_boolean())
+                this._settings.set_string('pick-mode', 'release');
+            else if (sameKey?.get_boolean())
+                this._settings.set_string('pick-mode', 'same-key');
+        }
+        this._settings.reset('pick-on-release');
+        this._settings.reset('same-key-next');
     }
 
     // Use the user's `accents` override when set and well-formed, otherwise
