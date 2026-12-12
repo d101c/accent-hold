@@ -33,6 +33,13 @@ unless you turn them on:
   held, and letting go of the letter picks it. Letting go without moving
   keeps the plain letter. A number still picks while the letter is held. The
   variants close on release, so the mouse is not used in this mode.
+- **Same letter moves to the next variant** (*Press and hold*): once the
+  variants are shown and the letter is let go, pressing the same letter again
+  moves the highlight one variant to the right (and back to the first after
+  the last) instead of typing the letter; `Enter` picks. Hold `e`, let go,
+  tap `e` twice, `Enter`: the third variant. With *Pick on release* on as
+  well, letting go without having moved leaves the variants shown, so the
+  letter can step through them.
 
 **Shortcut**, when you would rather not hold:
 

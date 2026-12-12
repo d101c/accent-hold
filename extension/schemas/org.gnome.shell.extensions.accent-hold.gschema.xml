@@ -33,6 +33,11 @@
       <summary>Pick on release</summary>
       <description>Releasing the held letter picks the highlighted variant.</description>
     </key>
+    <key name="same-key-next" type="b">
+      <default>false</default>
+      <summary>Same key moves to the next variant</summary>
+      <description>Once the held letter is released, pressing it again moves the highlight to the next variant instead of typing the letter.</description>
+    </key>
     <key name="delay-ms" type="i">
       <default>0</default>
       <range min="0" max="1000"/>

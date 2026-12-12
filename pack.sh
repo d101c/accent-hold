@@ -34,6 +34,7 @@ fi
 # declared explicitly. `--podir`/`--gettext-domain` compile po/*.po into the
 # bundle's locale/ directory.
 gnome-extensions pack "$SRC" \
+  --extra-source=../LICENSE \
   --extra-source=accentPicker.js \
   --extra-source=defaultAccents.js \
   --extra-source=chipContent.js \
