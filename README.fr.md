@@ -34,6 +34,13 @@ désactivées par défaut : rien ne change tant qu'on ne les active pas.
   avoir bougé garde la lettre simple. Un chiffre choisit toujours pendant
   que la lettre est tenue. Les variantes se ferment au relâchement : la
   souris ne sert pas dans ce mode.
+- **La même lettre passe à la variante suivante** (*Appui long*) : une fois
+  les variantes affichées et la lettre relâchée, rappuyer sur la même lettre
+  déplace le surlignage d'une variante vers la droite (et revient à la
+  première après la dernière) au lieu de taper la lettre ; `Entrée` choisit.
+  Tenir `e`, relâcher, taper `e` deux fois, `Entrée` : la troisième variante.
+  Si *Choisir au relâchement* est aussi activé, relâcher sans avoir bougé
+  laisse les variantes affichées, pour les parcourir avec la lettre.
 
 **Raccourci**, quand on préfère ne pas maintenir :
 

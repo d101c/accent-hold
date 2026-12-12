@@ -405,6 +405,167 @@ test('surroundingRun rejects unusable surrounding text', () => {
     check(surroundingRun(undefined, 'e') === -1, 'not an array');
 });
 
+// -- same key moves to the next variant (issue 19) --------------------------
+
+const cycling = () => new HoldMachine(() => DEFAULT_ACCENTS, () => false, () => true);
+const both = () => new HoldMachine(() => DEFAULT_ACCENTS, () => true, () => true);
+
+test('same key: off by default, the letter typed again is a new keystroke', m => {
+    open(m);
+    m.key(eUp);
+    const r = m.key(e);
+    check(!r.consumed, 'the second e reaches the application');
+    same(kinds(r.actions), ['hide', 'arm'], 'variants closed, new hold armed');
+});
+
+test('same key: after the release, the letter moves the highlight to the right', () => {
+    const m = cycling();
+    same(open(m)[1][2], 0, 'first variant highlighted');
+    m.key(eUp);
+    let r = m.key(e);
+    check(r.consumed, 'the letter does not reach the application');
+    same(r.actions, [['move', 1]], 'second variant');
+    check(m.key(eUp).consumed, 'nor does its release');
+    r = m.key(e);
+    same(r.actions, [['move', 2]], 'third variant');
+    m.key(eUp);
+    check(m.state === 'open', 'variants still shown');
+});
+
+test('same key: Enter picks what the letter highlighted', () => {
+    const m = cycling();
+    open(m);
+    m.key(eUp);
+    m.key(e);
+    m.key(eUp);
+    const r = m.key(nav('Return'));
+    check(r.consumed, 'Enter swallowed');
+    same(r.actions, [['hide'], ['replace', 'e', DEFAULT_ACCENTS.e[1]]], 'second variant');
+});
+
+test('same key: goes round after the last variant', () => {
+    const m = cycling();
+    open(m);
+    m.key(eUp);
+    const n = DEFAULT_ACCENTS.e.length;
+    let r;
+    for (let i = 0; i < n; i++) {
+        r = m.key(e);
+        m.key(eUp);
+    }
+    same(r.actions, [['move', 0]], 'back on the first');
+});
+
+test('same key: keeping the letter down again does not run through the variants', () => {
+    const m = cycling();
+    open(m);
+    m.key(eUp);
+    same(m.key(e).actions, [['move', 1]], 'one step');
+    for (let i = 0; i < 5; i++) {
+        const r = m.key(e);
+        check(r.consumed, 'repeat swallowed');
+        same(r.actions, [], 'repeat does not move');
+    }
+    m.key(eUp);
+    same(m.key(e).actions, [['move', 2]], 'next press moves again');
+});
+
+test('same key: repeats of the first hold do not move', () => {
+    const m = cycling();
+    open(m);
+    const r = m.key(e);
+    check(r.consumed, 'repeat swallowed');
+    same(r.actions, [], 'no move before the release');
+});
+
+test('same key: the release of the letter is swallowed even after a pick', () => {
+    const m = cycling();
+    open(m);
+    m.key(eUp);
+    m.key(e);
+    m.key(nav('Return'));
+    check(m.state === 'idle', 'picked');
+    check(m.key(eUp).consumed, 'release of the swallowed press is swallowed');
+    check(!m.key(e).consumed, 'the next e is a plain keystroke');
+});
+
+test('same key: arrows, digits and Escape still work', () => {
+    const m = cycling();
+    open(m);
+    m.key(eUp);
+    m.key(e);
+    m.key(eUp);
+    same(m.key(nav('Left')).actions, [['move', 0]], 'Left goes back');
+    same(m.key(digit(3)).actions, [['hide'], ['replace', 'e', DEFAULT_ACCENTS.e[2]]], 'digit picks');
+    const m2 = cycling();
+    open(m2);
+    m2.key(eUp);
+    m2.key(e);
+    m2.key(eUp);
+    same(m2.key(nav('Escape')).actions, [['hide']], 'Escape keeps the plain letter');
+});
+
+test('same key: another letter keeps the plain letter', () => {
+    const m = cycling();
+    open(m);
+    m.key(eUp);
+    m.key(e);
+    m.key(eUp);
+    const r = m.key(x);
+    check(!r.consumed, 'x reaches the application');
+    same(kinds(r.actions), ['hide'], 'closed, nothing replaced');
+});
+
+test('same key: with Control it is a shortcut, not a step', () => {
+    const m = cycling();
+    open(m);
+    m.key(eUp);
+    const r = m.key({...e, state: 4, shortcut: true});
+    check(!r.consumed, 'Ctrl+e reaches the application');
+    same(kinds(r.actions), ['hide'], 'variants closed');
+});
+
+test('same key: Shift held or not, it is the same key', () => {
+    const m = cycling();
+    open(m);
+    m.key(eUp);
+    const E = makeKey({keyval: 0x45, keycode: 18, state: 1, char: 'E'});
+    same(m.key(E).actions, [['move', 1]], 'moves');
+});
+
+test('same key with pick on release: letting go without moving leaves the variants shown', () => {
+    const m = both();
+    same(open(m)[1][2], -1, 'nothing highlighted');
+    const r = m.key(eUp);
+    check(!r.consumed, 'release reaches the application');
+    same(r.actions, [], 'still shown');
+    check(m.state === 'open', 'open');
+    same(m.key(e).actions, [['move', 0]], 'the letter highlights the first variant');
+    const up = m.key(eUp);
+    check(up.consumed, 'release swallowed');
+    same(up.actions, [], 'that release picks nothing');
+    same(m.key(e).actions, [['move', 1]], 'then the second');
+    m.key(eUp);
+    same(m.key(nav('Return')).actions, [['hide'], ['replace', 'e', DEFAULT_ACCENTS.e[1]]], 'Enter picks');
+});
+
+test('same key with pick on release: moving with the arrows then letting go still picks', () => {
+    const m = both();
+    open(m);
+    m.key(nav('Right'));
+    m.key(nav('Right', {release: true}));
+    same(m.key(eUp).actions, [['hide'], ['replace', 'e', DEFAULT_ACCENTS.e[0]]], 'picked on release');
+});
+
+test('same key with pick on release: Enter with nothing highlighted keeps the plain letter', () => {
+    const m = both();
+    open(m);
+    m.key(eUp);
+    const r = m.key(nav('Return'));
+    check(!r.consumed, 'Enter reaches the application');
+    same(r.actions, [['hide']], 'closed');
+});
+
 test('deletableCount deletes only what was inserted since the press', () => {
     check(deletableCount(0, 1) === 1, 'one letter');
     check(deletableCount(0, 5) === 5, 'client repeated four times');

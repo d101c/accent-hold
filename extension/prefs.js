@@ -126,6 +126,14 @@ export default class AccentHoldPreferences extends ExtensionPreferences {
         group.add(releaseRow);
         settings.bind('pick-on-release', releaseRow, 'active',
             Gio.SettingsBindFlags.DEFAULT);
+
+        const sameKeyRow = new Adw.SwitchRow({
+            title: _('Same letter moves to the next variant'),
+            subtitle: _('Once the variants are shown, press the letter again to move the highlight, then Enter to pick.'),
+        });
+        group.add(sameKeyRow);
+        settings.bind('same-key-next', sameKeyRow, 'active',
+            Gio.SettingsBindFlags.DEFAULT);
     }
 
     _buildShortcutGroup(page, settings) {

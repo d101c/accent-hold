@@ -130,9 +130,10 @@ function digitIndex(key) {
 //   ['hide']                        hide the variants
 //   ['replace', base, text]         replace the inserted `base` with `text`
 export class HoldMachine {
-    constructor(getTable, pickOnRelease = () => false) {
+    constructor(getTable, pickOnRelease = () => false, sameKeyNext = () => false) {
         this._getTable = getTable;
         this._pickOnRelease = pickOnRelease;
+        this._sameKeyNext = sameKeyNext;
         // Keys whose press was swallowed and that are still down: their
         // repeats and release are swallowed too, whatever the state, so the
         // application never sees a release without its press.
@@ -230,7 +231,9 @@ export class HoldMachine {
         if (key.keycode === this.held) {
             if (key.release) {
                 // The press reached the application, so must its release.
-                if (this._pickOnRelease()) {
+                // With "same key" on, letting go with nothing highlighted
+                // leaves the variants shown, to be stepped through.
+                if (this._pickOnRelease() && (this.index >= 0 || !this._sameKeyNext())) {
                     const actions = this.index >= 0 ? this._choose(this.index) : [['hide']];
                     this._toIdle();
                     return {consumed: false, actions};
@@ -242,6 +245,13 @@ export class HoldMachine {
             // it: the user typed the letter again, a new keystroke.
             if (!this.released)
                 return {consumed: true, actions: []};
+            if (this._sameKeyNext() && !key.shortcut) {
+                // Unlike the first press, this one never reached the
+                // application: its repeats and its release must not either.
+                this._swallowed.add(key.keyval);
+                this.index = (this.index + 1) % this.candidates.length;
+                return {consumed: true, actions: [['move', this.index]]};
+            }
             return this._newKey(key);
         }
         if (key.release || key.modifier)
