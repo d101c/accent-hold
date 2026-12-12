@@ -37,6 +37,8 @@ gnome-extensions pack "$SRC" \
   --extra-source=../LICENSE \
   --extra-source=accentPicker.js \
   --extra-source=defaultAccents.js \
+  --extra-source=demo.js \
+  --extra-source=demoScript.js \
   --extra-source=chipContent.js \
   --extra-source=holdMachine.js \
   --extra-source=imPatch.js \

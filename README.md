@@ -23,23 +23,22 @@
 Anything else keeps the plain letter: `Esc`, `Space`, or just typing on.
 `E` (with Shift) offers `É È Ê Ë …`.
 
-**Ways to pick a variant.** The default is the macOS one: the variants stay
-open after you let go of the letter, and `Enter`, a number or a click picks.
-Other ways are options in the preferences, off by default, so nothing changes
-unless you turn them on:
+**Ways to pick a variant.** One at a time, chosen in the preferences, where
+each has a short animation of the keys pressed and what gets typed:
 
-- **Pick on release** (*Press and hold*): the variants open with nothing
-  highlighted; `←`/`→` (or `Tab`) highlight one while you keep the letter
-  held, and letting go of the letter picks it. Letting go without moving
-  keeps the plain letter. A number still picks while the letter is held. The
-  variants close on release, so the mouse is not used in this mode.
-- **Same letter moves to the next variant** (*Press and hold*): once the
-  variants are shown and the letter is let go, pressing the same letter again
-  moves the highlight one variant to the right (and back to the first after
-  the last) instead of typing the letter; `Enter` picks. Hold `e`, let go,
-  tap `e` twice, `Enter`: the third variant. With *Pick on release* on as
-  well, letting go without having moved leaves the variants shown, so the
-  letter can step through them.
+- **The variants stay open** (default, as on macOS): the variants stay
+  shown after you let go of the letter, and a number, `Enter` (after `←`/`→`)
+  or a click picks.
+- **Pick on release**: the variants open with nothing highlighted; `←`/`→`
+  (or `Tab`) highlight one while you keep the letter held, and letting go of
+  the letter picks it. Letting go without moving keeps the plain letter. A
+  number still picks while the letter is held.
+- **Same letter for the next variant**: once the variants are shown and the
+  letter is let go, pressing the same letter again moves the highlight one
+  variant to the right (and back to the first after the last) instead of
+  typing the letter; `Enter` picks. Hold `e`, let go, tap `e`, `Enter`: `è`.
+
+![The three ways of picking, as shown in the preferences](docs/pick-modes.gif)
 
 **Shortcut**, when you would rather not hold:
 

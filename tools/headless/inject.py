@@ -9,7 +9,7 @@ import time
 
 from gi.repository import Gio, GLib
 
-CODES = {'meta': 125, 'ctrl': 29, 'x': 45, 'r': 19, 'esc': 1, 'bksp': 14, 'sp': 57, 'alt': 56, 'ret': 28, 'e': 18, 'tab': 15, 'right': 106, 'left': 105, '1': 2, '2': 3, '3': 4}
+CODES = {'meta': 125, 'ctrl': 29, 'x': 45, 'r': 19, 'esc': 1, 'bksp': 14, 'sp': 57, 'alt': 56, 'ret': 28, 'e': 18, 'tab': 15, 'up': 103, 'right': 106, 'left': 105, '1': 2, '2': 3, '3': 4}
 bus = Gio.bus_get_sync(Gio.BusType.SESSION)
 
 

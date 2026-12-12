@@ -5,8 +5,8 @@
 set -u
 S="$(cd "$(dirname "$0")" && pwd)"
 HOLD="down:e p:700 up:e p:300"
-SAME="same-key-next true"
-BOTH="same-key-next true|pick-on-release true"
+SAME="pick-mode same-key"
+REL="pick-mode release"
 fail=0
 t() {  # expected, keys, settings
     got=$("$S/run.sh" "$2" "${3:-}" 2>&1 | grep -a '^text:\|JS ERROR' | tr '\n' ' ')
@@ -32,11 +32,8 @@ t 'ex'    "$HOLD e esc p:300 x" "$SAME"
 t 'ex'    "$HOLD e p:300 x" "$SAME"
 t 'èx'    "$HOLD down:e p:1200 up:e ret p:300 x" "$SAME"
 t 'êxe'   "$HOLD e e ret p:300 x p:300 e" "$SAME"
-# Pick on release, alone and with it.
-t 'ex'    "down:e p:700 up:e p:300 x" "pick-on-release true"
-t 'èx'    "down:e p:700 right right up:e p:300 x" "pick-on-release true"
-t 'èx'    "down:e p:700 right right up:e p:300 x" "$BOTH"
-t 'éx'    "$HOLD e ret p:300 x" "$BOTH"
-t 'èx'    "$HOLD e e ret p:300 x" "$BOTH"
-t 'ex'    "$HOLD x" "$BOTH"
+# Pick on release.
+t 'ex'    "down:e p:700 up:e p:300 x" "$REL"
+t 'èx'    "down:e p:700 right right up:e p:300 x" "$REL"
+t 'eex'   "down:e p:700 up:e p:300 e p:600 x" "$REL"
 exit $fail

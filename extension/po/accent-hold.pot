@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: accent-hold\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 11:01+0100\n"
+"POT-Creation-Date: 2026-12-12 11:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,11 +21,11 @@ msgstr ""
 msgid "Type a letter…"
 msgstr ""
 
-#: panelIndicator.js:17 prefs.js:54
+#: panelIndicator.js:17 prefs.js:55
 msgid "Accent Hold"
 msgstr ""
 
-#: panelIndicator.js:28 prefs.js:93 prefs.js:147
+#: panelIndicator.js:28 prefs.js:95 prefs.js:203
 msgid "Enabled"
 msgstr ""
 
@@ -37,447 +37,493 @@ msgstr ""
 msgid "Hide this icon"
 msgstr ""
 
-#: prefs.js:28
+#: prefs.js:29
 msgid "French (fr)"
 msgstr ""
 
-#: prefs.js:29
+#: prefs.js:30
 msgid "French (oss variant)"
 msgstr ""
 
-#: prefs.js:30
+#: prefs.js:31
 msgid "English US (us)"
 msgstr ""
 
-#: prefs.js:31
+#: prefs.js:32
 msgid "English US International"
 msgstr ""
 
-#: prefs.js:32
+#: prefs.js:33
 msgid "English GB (gb)"
 msgstr ""
 
-#: prefs.js:33
+#: prefs.js:34
 msgid "German (de)"
 msgstr ""
 
-#: prefs.js:34
+#: prefs.js:35
 msgid "Spanish (es)"
 msgstr ""
 
-#: prefs.js:35
+#: prefs.js:36
 msgid "Italian (it)"
 msgstr ""
 
-#: prefs.js:36
+#: prefs.js:37
 msgid "Portuguese (pt)"
 msgstr ""
 
-#: prefs.js:37
+#: prefs.js:38
 msgid "Belgian (be)"
 msgstr ""
 
-#: prefs.js:38
+#: prefs.js:39
 msgid "Swiss (ch)"
 msgstr ""
 
-#: prefs.js:39
+#: prefs.js:40
 msgid "Canadian (ca)"
 msgstr ""
 
-#: prefs.js:71
+#: prefs.js:73
 msgid "More from the Hold family"
 msgstr ""
 
-#: prefs.js:72
+#: prefs.js:74
 msgid ""
 "Same gesture, same look. It installs its engine from its own settings, "
 "without a terminal."
 msgstr ""
 
-#: prefs.js:76
+#: prefs.js:78
 msgid "Voice Hold"
 msgstr ""
 
-#: prefs.js:76
+#: prefs.js:78
 msgid "Hold a key and dictate, offline."
 msgstr ""
 
-#: prefs.js:87
+#: prefs.js:89
 msgid "Press and hold"
 msgstr ""
 
-#: prefs.js:88
+#: prefs.js:90
 msgid ""
-"Hold a letter to choose its accent: press its number, or move with the "
-"arrows and press Enter, or click. Space keeps the plain letter."
+"Hold a letter to show its variants; a quick tap types the letter as usual. "
+"Space keeps the plain letter."
 msgstr ""
 
-#: prefs.js:94
+#: prefs.js:96
 msgid "Works in applications that support the GNOME input method."
 msgstr ""
 
-#: prefs.js:101
+#: prefs.js:103
 msgid "Numbers below the characters"
 msgstr ""
 
-#: prefs.js:102
+#: prefs.js:104
 msgid "Show each number in a row under its character instead of beside it."
 msgstr ""
 
-#: prefs.js:109
+#: prefs.js:111
 msgid "Hold duration"
 msgstr ""
 
-#: prefs.js:110
+#: prefs.js:112
 msgid "Milliseconds a letter must be held."
 msgstr ""
 
-#: prefs.js:123
-msgid "Pick on release"
+#: prefs.js:129
+msgid "How a variant is picked"
 msgstr ""
 
-#: prefs.js:124
-msgid "Releasing the letter picks the highlighted variant."
+#: prefs.js:130
+msgid "Choose one. Each animation shows the keys pressed and what is typed."
 msgstr ""
 
-#: prefs.js:131
-msgid "Same letter moves to the next variant"
+#: prefs.js:135
+msgid "Hold the letter: it is typed, then its variants appear."
 msgstr ""
 
-#: prefs.js:132
-msgid ""
-"Once the variants are shown, press the letter again to move the highlight, "
-"then Enter to pick."
+#: prefs.js:136 prefs.js:140
+msgid "Let go: the variants stay."
+msgstr ""
+
+#: prefs.js:137
+msgid "Press a number (or the arrows then Enter, or click)."
+msgstr ""
+
+#: prefs.js:138
+msgid "Keep the letter held and move with the arrows."
+msgstr ""
+
+#: prefs.js:139
+msgid "Let go: the highlighted variant is picked."
 msgstr ""
 
 #: prefs.js:141
-msgid "Shortcut"
+msgid "Press the same letter again: the next variant."
 msgstr ""
 
 #: prefs.js:142
-msgid "Key that triggers the accent picker."
+msgid "Enter picks it."
+msgstr ""
+
+#: prefs.js:147
+msgid "The variants stay open"
 msgstr ""
 
 #: prefs.js:148
-msgid "Enable or disable the shortcut."
+msgid "As on macOS. After letting go, a number, Enter or a click picks."
 msgstr ""
 
-#: prefs.js:155
-msgid "Click the button, then press the combination."
+#: prefs.js:149
+msgid "Pick on release"
 msgstr ""
 
-#: prefs.js:157
-msgid "Combination"
+#: prefs.js:150
+msgid ""
+"Nothing is highlighted at first. Move with the arrows while holding; letting "
+"go picks. Letting go without moving keeps the plain letter."
 msgstr ""
 
-#: prefs.js:167
-msgid "Use a modifier (Ctrl, Alt, Super…) or a function key."
+#: prefs.js:151
+msgid "Same letter for the next variant"
 msgstr ""
 
-#: prefs.js:176
-msgid "Disabled"
+#: prefs.js:152
+msgid ""
+"After letting go, the letter itself moves the highlight, one variant at a "
+"time; Enter picks."
+msgstr ""
+
+#: prefs.js:197
+msgid "Shortcut"
 msgstr ""
 
 #: prefs.js:198
+msgid "Key that triggers the accent picker."
+msgstr ""
+
+#: prefs.js:204
+msgid "Enable or disable the shortcut."
+msgstr ""
+
+#: prefs.js:211
+msgid "Click the button, then press the combination."
+msgstr ""
+
+#: prefs.js:213
+msgid "Combination"
+msgstr ""
+
+#: prefs.js:223
+msgid "Use a modifier (Ctrl, Alt, Super…) or a function key."
+msgstr ""
+
+#: prefs.js:232
+msgid "Disabled"
+msgstr ""
+
+#: prefs.js:254
 msgid "Press a key…"
 msgstr ""
 
-#: prefs.js:243
+#: prefs.js:299
 msgid "Accelerator (text)"
 msgstr ""
 
-#: prefs.js:300
+#: prefs.js:356
 msgid "Behavior"
 msgstr ""
 
-#: prefs.js:305
+#: prefs.js:361
 msgid "Delay before display"
 msgstr ""
 
-#: prefs.js:306
+#: prefs.js:362
 msgid ""
 "Milliseconds before the shortcut picker appears (press and hold is not "
 "delayed)."
 msgstr ""
 
-#: prefs.js:319
+#: prefs.js:375
 msgid "Auto-close (failsafe)"
 msgstr ""
 
-#: prefs.js:320
+#: prefs.js:376
 msgid "Milliseconds before automatic close."
 msgstr ""
 
-#: prefs.js:333
+#: prefs.js:389
 msgid "Top bar icon"
 msgstr ""
 
-#: prefs.js:334
+#: prefs.js:390
 msgid ""
 "Show an icon with a quick on/off switch and a link to these settings. Bring "
 "it back here after hiding it from its menu."
 msgstr ""
 
-#: prefs.js:353
+#: prefs.js:409
 msgid "Modified = saved automatically."
 msgstr ""
 
-#: prefs.js:365 prefs.js:467
+#: prefs.js:421 prefs.js:523
 msgid "Accentable characters"
 msgstr ""
 
-#: prefs.js:366
+#: prefs.js:422
 msgid "JSON table: base letter → list of accented variants."
 msgstr ""
 
-#: prefs.js:403
+#: prefs.js:459
 msgid "Save"
 msgstr ""
 
-#: prefs.js:407
+#: prefs.js:463
 msgid "Reset"
 msgstr ""
 
-#: prefs.js:413
+#: prefs.js:469
 msgid "Edit in a larger window"
 msgstr ""
 
-#: prefs.js:422
+#: prefs.js:478
 msgid "Built-in default table active."
 msgstr ""
 
-#: prefs.js:426
+#: prefs.js:482
 msgid ""
 "Not saved: expected {\"e\": [\"é\", \"è\"], …} — an object of string lists."
 msgstr ""
 
-#: prefs.js:430
+#: prefs.js:486
 msgid "Saved."
 msgstr ""
 
-#: prefs.js:460
+#: prefs.js:516
 msgid "Reset to the built-in table."
 msgstr ""
 
-#: prefs.js:534
+#: prefs.js:590
 msgid "Presets"
 msgstr ""
 
-#: prefs.js:535
+#: prefs.js:591
 msgid ""
 "Start from a ready-made table, keep your own, or share them as files. You "
 "can still edit the table afterwards."
 msgstr ""
 
-#: prefs.js:540
+#: prefs.js:596
 msgid "Built-in (all languages)"
 msgstr ""
 
-#: prefs.js:541
+#: prefs.js:597
 msgid "French"
 msgstr ""
 
-#: prefs.js:542
+#: prefs.js:598
 msgid "Spanish"
 msgstr ""
 
-#: prefs.js:543
+#: prefs.js:599
 msgid "Portuguese"
 msgstr ""
 
-#: prefs.js:544
+#: prefs.js:600
 msgid "Italian"
 msgstr ""
 
-#: prefs.js:545
+#: prefs.js:601
 msgid "German"
 msgstr ""
 
-#: prefs.js:546
+#: prefs.js:602
 msgid "Nordic (Danish, Norwegian, Swedish, Icelandic)"
 msgstr ""
 
-#: prefs.js:547
+#: prefs.js:603
 msgid "Polish"
 msgstr ""
 
-#: prefs.js:548
+#: prefs.js:604
 msgid "Czech and Slovak"
 msgstr ""
 
-#: prefs.js:549
+#: prefs.js:605
 msgid "Turkish"
 msgstr ""
 
-#: prefs.js:550
+#: prefs.js:606
 msgid "Romanian"
 msgstr ""
 
-#: prefs.js:551
+#: prefs.js:607
 msgid "Typography and currency"
 msgstr ""
 
-#: prefs.js:552
+#: prefs.js:608
 msgid "Math symbols and arrows"
 msgstr ""
 
-#: prefs.js:553
+#: prefs.js:609
 msgid "Greek letters"
 msgstr ""
 
-#: prefs.js:562
+#: prefs.js:618
 msgid "Preset"
 msgstr ""
 
-#: prefs.js:563
+#: prefs.js:619
 msgid "Load replaces the table below. Add keeps it and adds the preset to it."
 msgstr ""
 
-#: prefs.js:565
+#: prefs.js:621
 msgid "Load"
 msgstr ""
 
-#: prefs.js:568
+#: prefs.js:624
 msgid "Add"
 msgstr ""
 
-#: prefs.js:569
+#: prefs.js:625
 msgid "Add this preset to the table below"
 msgstr ""
 
-#: prefs.js:574
+#: prefs.js:630
 msgid "Delete this saved preset"
 msgstr ""
 
-#: prefs.js:593
+#: prefs.js:649
 msgid "saved"
 msgstr ""
 
-#: prefs.js:622
+#: prefs.js:678
 msgid "Replace the current table?"
 msgstr ""
 
-#: prefs.js:623
+#: prefs.js:679
 msgid ""
 "Your edits are not saved as a preset. Export or save them first if you want "
 "to keep them."
 msgstr ""
 
-#: prefs.js:624
+#: prefs.js:680
 msgid "Cancel"
 msgstr ""
 
-#: prefs.js:624
+#: prefs.js:680
 msgid "Replace"
 msgstr ""
 
-#: prefs.js:642
+#: prefs.js:698
 #, javascript-format
 msgid "Preset “%s” loaded."
 msgstr ""
 
-#: prefs.js:659
+#: prefs.js:715
 msgid "Not added: the table below is not valid yet."
 msgstr ""
 
-#: prefs.js:663
+#: prefs.js:719
 #, javascript-format
 msgid "Preset “%s” added to the table."
 msgstr ""
 
-#: prefs.js:674
+#: prefs.js:730
 #, javascript-format
 msgid "Preset “%s” deleted."
 msgstr ""
 
-#: prefs.js:681
+#: prefs.js:737
 msgid "Save the current table as a preset"
 msgstr ""
 
-#: prefs.js:690
+#: prefs.js:746
 msgid "Not saved: the table below is not valid yet."
 msgstr ""
 
-#: prefs.js:700
+#: prefs.js:756
 #, javascript-format
 msgid "Preset “%s” updated."
 msgstr ""
 
-#: prefs.js:701
+#: prefs.js:757
 #, javascript-format
 msgid "Preset “%s” saved."
 msgstr ""
 
-#: prefs.js:707
+#: prefs.js:763
 msgid "Share"
 msgstr ""
 
-#: prefs.js:708
+#: prefs.js:764
 msgid "A preset file is plain JSON: send it, or import one someone sent you."
 msgstr ""
 
-#: prefs.js:710
+#: prefs.js:766
 msgid "Import…"
 msgstr ""
 
-#: prefs.js:711
+#: prefs.js:767
 msgid "Export…"
 msgstr ""
 
-#: prefs.js:727
+#: prefs.js:783
 msgid "Import a preset"
 msgstr ""
 
-#: prefs.js:742
+#: prefs.js:798
 msgid "Could not read the file."
 msgstr ""
 
-#: prefs.js:747
+#: prefs.js:803
 msgid ""
 "Not a preset: expected {\"name\": \"…\", \"accents\": {\"e\": [\"é\"], …}} "
 "or a plain table."
 msgstr ""
 
-#: prefs.js:751
+#: prefs.js:807
 msgid "Imported preset"
 msgstr ""
 
-#: prefs.js:764
+#: prefs.js:820
 msgid "Nothing exported: the table below is not valid yet."
 msgstr ""
 
-#: prefs.js:769
+#: prefs.js:825
 msgid "My accents"
 msgstr ""
 
-#: prefs.js:771
+#: prefs.js:827
 msgid "Export the table"
 msgstr ""
 
-#: prefs.js:787
+#: prefs.js:843
 #, javascript-format
 msgid "Exported to %s."
 msgstr ""
 
-#: prefs.js:789
+#: prefs.js:845
 msgid "Could not write the file."
 msgstr ""
 
-#: prefs.js:803
+#: prefs.js:859
 msgid "Keyboards"
 msgstr ""
 
-#: prefs.js:804
+#: prefs.js:860
 msgid ""
 "Layouts where press and hold and the shortcut are active (none checked = all "
 "active)."
 msgstr ""
 
-#: prefs.js:827
+#: prefs.js:883
 msgid "No xkb layout detected"
 msgstr ""
 
-#: prefs.js:828
+#: prefs.js:884
 msgid "Accent Hold is active on all keyboards."
 msgstr ""

@@ -28,15 +28,25 @@
       <summary>Hold duration</summary>
       <description>How long in milliseconds a letter must be held to show its variants.</description>
     </key>
+    <key name="pick-mode" type="s">
+      <choices>
+        <choice value="stay"/>
+        <choice value="release"/>
+        <choice value="same-key"/>
+      </choices>
+      <default>'stay'</default>
+      <summary>How a variant is picked</summary>
+      <description>stay: the variants stay shown after the letter is released, and Enter, a number or a click picks. release: releasing the letter picks the highlighted variant. same-key: once the letter is released, pressing it again moves the highlight to the next variant.</description>
+    </key>
     <key name="pick-on-release" type="b">
       <default>false</default>
-      <summary>Pick on release</summary>
-      <description>Releasing the held letter picks the highlighted variant.</description>
+      <summary>Pick on release (before 2.10)</summary>
+      <description>Deprecated: carried over to pick-mode on first start of 2.10, then reset.</description>
     </key>
     <key name="same-key-next" type="b">
       <default>false</default>
-      <summary>Same key moves to the next variant</summary>
-      <description>Once the held letter is released, pressing it again moves the highlight to the next variant instead of typing the letter.</description>
+      <summary>Same key moves to the next variant (2.9 only)</summary>
+      <description>Deprecated: carried over to pick-mode on first start of 2.10, then reset.</description>
     </key>
     <key name="delay-ms" type="i">
       <default>0</default>
